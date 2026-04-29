@@ -1,0 +1,166 @@
+----------------------------------------------------------------------------
+
+-- CREAR BASE DE DATOS
+CREATE DATABASE empresa_db;
+USE empresa_db;
+
+-- TABLA 1: CLIENTES
+CREATE TABLE clientes (
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50),
+    apellido VARCHAR(50),
+    email VARCHAR(100),
+    telefono VARCHAR(20),
+    direccion VARCHAR(100),
+    activo TINYINT(1)
+);
+
+-- TABLA 2: EMPLEADOS
+CREATE TABLE empleados (
+    id_empleado INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50),
+    cargo VARCHAR(50),
+    salario DECIMAL(10,2),
+    fecha_ingreso DATE,
+    telefono VARCHAR(20),
+    activo TINYINT(1)
+);
+
+-- TABLA 3: CATEGORIAS
+CREATE TABLE categorias (
+    id_categoria INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50),
+    descripcion VARCHAR(100),
+    activo TINYINT(1),
+    fecha_creacion DATE,
+    responsable VARCHAR(50),
+    codigo VARCHAR(10)
+);
+
+-- TABLA 4: PRODUCTOS
+CREATE TABLE productos (
+    id_producto INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50),
+    precio DECIMAL(10,2),
+    stock INT,
+    id_categoria INT,
+    activo TINYINT(1),
+    FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria)
+);
+
+-- TABLA 5: PEDIDOS
+CREATE TABLE pedidos (
+    id_pedido INT AUTO_INCREMENT PRIMARY KEY,
+    fecha DATE,
+    id_cliente INT,
+    id_empleado INT,
+    total DECIMAL(10,2),
+    estado VARCHAR(20),
+    FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
+    FOREIGN KEY (id_empleado) REFERENCES empleados(id_empleado)
+);
+
+-- TABLA 6: DETALLE_PEDIDO
+CREATE TABLE detalle_pedido (
+    id_detalle INT AUTO_INCREMENT PRIMARY KEY,
+    id_pedido INT,
+    id_producto INT,
+    cantidad INT,
+    precio_unitario DECIMAL(10,2),
+    subtotal DECIMAL(10,2),
+    FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido),
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
+);
+
+-- TABLA 7: PROVEEDORES
+CREATE TABLE proveedores (
+    id_proveedor INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50),
+    contacto VARCHAR(50),
+    telefono VARCHAR(20),
+    direccion VARCHAR(100),
+    email VARCHAR(100),
+    activo TINYINT(1)
+);
+
+-- INSERTAR DATOS CLIENTES (20)
+INSERT INTO clientes (nombre, apellido, email, telefono, direccion, activo) VALUES
+('Juan','Perez','juan@gmail.com','3001111111','Bogota',1),
+('Maria','Lopez','maria@gmail.com','3001111112','Bogota',1),
+('Carlos','Gomez','carlos@gmail.com','3001111113','Bogota',1),
+('Ana','Torres','ana@gmail.com','3001111114','Bogota',1),
+('Luis','Ramirez','luis@gmail.com','3001111115','Bogota',1),
+('Sofia','Diaz','sofia@gmail.com','3001111116','Bogota',1),
+('Pedro','Rojas','pedro@gmail.com','3001111117','Bogota',1),
+('Laura','Castro','laura@gmail.com','3001111118','Bogota',1),
+('Diego','Moreno','diego@gmail.com','3001111119','Bogota',1),
+('Valentina','Vargas','vale@gmail.com','3001111120','Bogota',1),
+('Andres','Ortega','andres@gmail.com','3001111121','Bogota',1),
+('Paula','Suarez','paula@gmail.com','3001111122','Bogota',1),
+('Jorge','Mendez','jorge@gmail.com','3001111123','Bogota',1),
+('Camila','Herrera','camila@gmail.com','3001111124','Bogota',1),
+('Daniel','Vega','daniel@gmail.com','3001111125','Bogota',1),
+('Natalia','Cruz','natalia@gmail.com','3001111126','Bogota',1),
+('Felipe','Reyes','felipe@gmail.com','3001111127','Bogota',1),
+('Diana','Pardo','diana@gmail.com','3001111128','Bogota',1),
+('Oscar','Silva','oscar@gmail.com','3001111129','Bogota',1),
+('Juliana','Campos','juliana@gmail.com','3001111130','Bogota',1);
+
+-- INSERTAR CATEGORIAS
+INSERT INTO categorias (nombre, descripcion, activo, fecha_creacion, responsable, codigo) VALUES
+('Tecnologia','Equipos tecnologicos',1,'2024-01-01','Admin','TEC'),
+('Ropa','Vestimenta',1,'2024-01-02','Admin','ROP'),
+('Hogar','Articulos hogar',1,'2024-01-03','Admin','HOG'),
+('Deportes','Articulos deportivos',1,'2024-01-04','Admin','DEP'),
+('Alimentos','Comida',1,'2024-01-05','Admin','ALI'),
+('Juguetes','Niños',1,'2024-01-06','Admin','JUG'),
+('Oficina','Papeleria',1,'2024-01-07','Admin','OFI');
+
+-- INSERTAR PRODUCTOS (20)
+INSERT INTO productos (nombre, precio, stock, id_categoria, activo) VALUES
+('Laptop',2500,10,1,1),
+('Mouse',50,100,1,1),
+('Teclado',120,50,1,1),
+('Camiseta',40,200,2,1),
+('Pantalon',80,150,2,1),
+('Sofa',900,5,3,1),
+('Mesa',300,10,3,1),
+('Balon',60,80,4,1),
+('Pesas',150,30,4,1),
+('Arroz',5,500,5,1),
+('Leche',4,300,5,1),
+('Muñeca',70,40,6,1),
+('Carro juguete',90,30,6,1),
+('Cuaderno',10,200,7,1),
+('Lapiz',2,500,7,1),
+('Monitor',800,15,1,1),
+('Chaqueta',120,60,2,1),
+('Silla',200,25,3,1),
+('Bicicleta',600,12,4,1),
+('Galletas',3,400,5,1);
+
+-- INSERTAR EMPLEADOS (10)
+INSERT INTO empleados (nombre, cargo, salario, fecha_ingreso, telefono, activo) VALUES
+('Carlos Ruiz','Vendedor',1500,'2023-01-01','3002000001',1),
+('Ana Perez','Admin',2000,'2023-02-01','3002000002',1),
+('Luis Diaz','Cajero',1200,'2023-03-01','3002000003',1),
+('Sofia Torres','Vendedor',1500,'2023-04-01','3002000004',1),
+('Pedro Gomez','Bodega',1100,'2023-05-01','3002000005',1),
+('Laura Castro','Vendedor',1500,'2023-06-01','3002000006',1),
+('Jorge Silva','Admin',2100,'2023-07-01','3002000007',1),
+('Diana Lopez','Cajero',1200,'2023-08-01','3002000008',1),
+('Felipe Mora','Bodega',1100,'2023-09-01','3002000009',1),
+('Camila Vega','Vendedor',1500,'2023-10-01','3002000010',1);
+
+-- INSERTAR PROVEEDORES (10)
+INSERT INTO proveedores (nombre, contacto, telefono, direccion, email, activo) VALUES
+('Proveedor1','Juan','3100000001','Bogota','prov1@gmail.com',1),
+('Proveedor2','Maria','3100000002','Bogota','prov2@gmail.com',1),
+('Proveedor3','Carlos','3100000003','Bogota','prov3@gmail.com',1),
+('Proveedor4','Ana','3100000004','Bogota','prov4@gmail.com',1),
+('Proveedor5','Luis','3100000005','Bogota','prov5@gmail.com',1),
+('Proveedor6','Sofia','3100000006','Bogota','prov6@gmail.com',1),
+('Proveedor7','Pedro','3100000007','Bogota','prov7@gmail.com',1),
+('Proveedor8','Laura','3100000008','Bogota','prov8@gmail.com',1),
+('Proveedor9','Diego','3100000009','Bogota','prov9@gmail.com',1),
+('Proveedor10','Valentina','3100000010','Bogota','prov10@gmail.com',1);
